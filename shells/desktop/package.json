@@ -1,0 +1,44 @@
+{
+  "name": "online-aim-trainer-desktop",
+  "productName": "Online Aim Trainer",
+  "version": "1.0.0",
+  "description": "Online Aim Trainer on the desktop: the Windows app from onlineaimtrainer.com and the desktop stores (Steam, itch.io, Epic, Microsoft Store). The same game as onlineaimtrainer.com, bundled; see docs/stores.md.",
+  "author": "Abhishek Kumar Singh",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "bundle": "node scripts/bundle.mjs",
+    "dev": "node scripts/bundle.mjs && electron . --oat-store=itch",
+    "pack": "node scripts/bundle.mjs && electron-builder --dir",
+    "dist": "node scripts/bundle.mjs && electron-builder"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "44.9.0",
+    "electron-builder": "26.17.0"
+  },
+  "optionalDependencies": {
+    "steamworks.js": "0.4.0"
+  },
+  "build": {
+    "appId": "com.onlineaimtrainer.app",
+    "productName": "Online Aim Trainer",
+    "copyright": "Copyright © 2026 Abhishek Kumar Singh",
+    "directories": { "output": "out", "buildResources": "resources" },
+    "files": ["main.js", "preload.js", "serve.js", "adapters/**", "package.json"],
+    "extraResources": [
+      { "from": "build/game", "to": "game" },
+      { "from": "build/store.json", "to": "store.json" },
+      { "from": "build/mouse.ps1", "to": "mouse.ps1" }
+    ],
+    "asarUnpack": ["node_modules/steamworks.js/**"],
+    "mac": { "category": "public.app-category.games", "target": ["dir", "zip"], "hardenedRuntime": true },
+    "win": { "target": ["dir", "nsis"], "icon": "resources/icon.png" },
+    "linux": { "target": ["dir", "AppImage"], "category": "Game" },
+    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Online Aim Trainer", "artifactName": "OnlineAimTrainer-Setup-${version}.${ext}" },
+    "publish": [{ "provider": "generic", "url": "https://onlineaimtrainer.com/dl/prod/" }]
+  }
+}

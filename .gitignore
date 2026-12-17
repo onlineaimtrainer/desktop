@@ -1,0 +1,5 @@
+node_modules/
+shells/desktop/node_modules/
+shells/desktop/build/
+shells/desktop/out/
+.DS_Store
